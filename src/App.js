@@ -1,24 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-function App() {
+import Navbar from "./components/Navbar";
+
+import Home from "./pages/Home";
+import Admin from "./pages/Admin";
+import User from "./pages/User";
+
+function App({ keycloak }) {
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+
+    <BrowserRouter>
+
+      <Navbar keycloak={keycloak} />
+
+      <Routes>
+
+        <Route
+          path="/"
+          element={<Home keycloak={keycloak} />}
+        />
+
+        <Route
+          path="/admin"
+          element={<Admin keycloak={keycloak} />}
+        />
+
+        <Route
+          path="/user"
+          element={<User keycloak={keycloak} />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
+
   );
 }
 
